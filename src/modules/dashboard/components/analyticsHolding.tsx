@@ -405,7 +405,7 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
   const formatAddress = (address: string) => {
     if (!address) return "-";
     if (address.length <= 6) return address;
-    return `${address.slice(0, 3)}...${address.slice(-3)}`;
+    return `${address.slice(0, 7)}...${address.slice(-10)}`;
   };
 
   const handleCopyAddress = async (
@@ -429,23 +429,23 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
 
     return (
       <div className="address-cell">
-        <Tooltip
-          title={copiedAddress === type ? "Copied!" : "Click to copy"}
-          placement="top"
-          color={copiedAddress === type ? "#52c41a" : undefined}
-        >
-          <div className="flex items-center gap-1.5 cursor-pointer group">
-            <span className="address-text">{formatAddress(address)}</span>
+        <div className="flex items-center gap-1.5  group">
+          <span className="address-text">{formatAddress(address)}</span>
+          <Tooltip
+            title={copiedAddress === type ? "Copied!" : "Click to copy"}
+            placement="top"
+            color={copiedAddress === type ? "#52c41a" : undefined}
+          >
             <button
               onClick={() => handleCopyAddress(address, type)}
               className={`copy-button ${
                 copiedAddress === type ? "copied" : ""
-              }`}
+              } cursor-pointer`}
             >
               <CopyOutlined className="copy-icon !border-none" />
             </button>
-          </div>
-        </Tooltip>
+          </Tooltip>
+        </div>
       </div>
     );
   };
@@ -551,7 +551,7 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                 {data.chainHoldings.map((ch) => (
                   <div
                     key={ch.chain}
-                    className="flex-1  lg:basis-[calc(30.333%-24px)] bg-[#161616] p-[24px] rounded-[24px] border-[2px] border-[#161616] flex flex-col gap-3 shadow-[-8px_7px_24px_0px_#15228A1A,_-33px_28px_44px_0px_#15228A17,_-75px_63px_59px_0px_#15228A0D,_-134px_112px_70px_0px_#15228A03,_-209px_174px_76px_0px_#15228A00]"
+                    className="flex-1 sm:basis-[calc(27.333%-12px)]  lg:basis-[calc(27.333%-24px)] bg-[#161616] p-[24px] rounded-[24px] border-[2px] border-[#161616] flex flex-col gap-3 shadow-[-8px_7px_24px_0px_#15228A1A,_-33px_28px_44px_0px_#15228A17,_-75px_63px_59px_0px_#15228A0D,_-134px_112px_70px_0px_#15228A03,_-209px_174px_76px_0px_#15228A00]"
                   >
                     <div className="flex items-center space-x-2 sm:space-x-3 mb-1 sm:mb-2 ">
                       <div className="">{chainIcon(ch.chain)}</div>
@@ -578,7 +578,7 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                 ))}
 
                 {/* Total Amount Card */}
-                <div className="flex-1 min-w-[300px] lg:basis-[calc(33.333%-24px)] p-[24px] rounded-[24px]  text-white my-gradient  shadow-[-8px_7px_24px_0px_#15228A1A,-33px_28px_44px_0px_#15228A17,-75px_63px_59px_0px_#15228A0D,-134px_112px_70px_0px_#15228A03,-209px_174px_76px_0px_#15228A00]">
+                <div className="flex-1 min-w-[300px] sm:basis-[calc(27.333%-12px)]  lg:basis-[calc(27.333%-24px)] p-[24px] rounded-[24px]  text-white my-gradient  shadow-[-8px_7px_24px_0px_#15228A1A,-33px_28px_44px_0px_#15228A17,-75px_63px_59px_0px_#15228A0D,-134px_112px_70px_0px_#15228A03,-209px_174px_76px_0px_#15228A00]">
                   <div className="flex items-center space-x-2 sm:space-x-3 mb-1 sm:mb-2">
                     <div className="p-1 rounded-full">
                       <img
@@ -768,7 +768,7 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                           key: "email",
                           align: "left",
                           render: (email, record) => (
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-center  gap-1">
                               <Button
                                 type="text"
                                 icon={
@@ -803,6 +803,7 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                           title: "Base Address",
                           dataIndex: "address",
                           key: "address",
+                          align: "left",
                           render: (address) => (
                             <AddressCell address={address} type="wallet" />
                           ),

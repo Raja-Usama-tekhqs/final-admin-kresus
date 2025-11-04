@@ -256,6 +256,8 @@ const SpamMechanism: React.FC<SpamMechanismProps> = ({ activeTab }) => {
       dataIndex: "id",
       key: "id",
       render: (id) => <span className="font-mono text-sm">{id}</span>,
+
+      // render: (_: any, __: any, index: number) => index + 1,
       sorter: (a, b) => a.id - b.id,
       width: 80,
     },

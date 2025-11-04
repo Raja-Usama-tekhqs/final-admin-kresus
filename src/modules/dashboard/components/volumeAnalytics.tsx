@@ -101,49 +101,47 @@ const VolumeAnalytics: React.FC<VolumeAnalyticsProps> = ({
     [volumeData, earnMetrics]
   );
 
-const getFilteredFields = (chain: string, item: any) => {
-  const baseFields = [
-    ["Total Volume (USD)", "total_volume"],
-    ["Sent Volume (USD)", "sent_volume"],
-    ["Received Volume (USD)", "received_volume"],
-    ["Swapped Volume (USD)", "swapped_volume"],
-    ["Dapp Volume (USD)", "dapp_volume"],
-  ];
-
-  // Filter out swapped fields for worldchain
-  let filteredFields =
-    chain === "worldchain-mainnet"
-      ? baseFields.filter(([label]) => !label.includes("Swapped"))
-      : baseFields;
-
-  // Filter out dapp metrics if they are 0 or undefined
-  filteredFields = filteredFields.filter(([label, key]) => {
-    if (label.includes("Dapp")) {
-      const value = item[key];
-      return value !== undefined && value !== null && Number(value) !== 0;
-    }
-    return true;
-  });
-
-  // Add chain-specific fields for Solana
-  if (chain === "solana-mainnet") {
-    const solanaSpecificFields = [
-      ["USDC Deposit (Token Value)", "usdcDepositAmount"],
-      ["SOL Deposit (Token Value)", "solDepositAmount"],
-      ["USDC Withdraw (Token Value)", "usdcWithdrawAmount"],
-      ["SOL Withdraw (Token Value)", "solWithdrawAmount"],
+  const getFilteredFields = (chain: string, item: any) => {
+    const baseFields = [
+      ["Total Volume (USD)", "total_volume"],
+      ["Sent Volume (USD)", "sent_volume"],
+      ["Received Volume (USD)", "received_volume"],
+      ["Swapped Volume (USD)", "swapped_volume"],
+      ["Dapp Volume (USD)", "dapp_volume"],
     ];
-    
-    // Add all solana specific fields to filteredFields
-    solanaSpecificFields.forEach(field => {
-      filteredFields.push(field);
+
+    // Filter out swapped fields for worldchain
+    let filteredFields =
+      chain === "worldchain-mainnet"
+        ? baseFields.filter(([label]) => !label.includes("Swapped"))
+        : baseFields;
+
+    // Filter out dapp metrics if they are 0 or undefined
+    filteredFields = filteredFields.filter(([label, key]) => {
+      if (label.includes("Dapp")) {
+        const value = item[key];
+        return value !== undefined && value !== null && Number(value) !== 0;
+      }
+      return true;
     });
-  }
 
-  return filteredFields;
-};
+    // Add chain-specific fields for Solana
+    if (chain === "solana-mainnet") {
+      const solanaSpecificFields = [
+        ["USDC Deposit (Token Value)", "usdcDepositAmount"],
+        ["SOL Deposit (Token Value)", "solDepositAmount"],
+        ["USDC Withdraw (Token Value)", "usdcWithdrawAmount"],
+        ["SOL Withdraw (Token Value)", "solWithdrawAmount"],
+      ];
 
-  
+      // Add all solana specific fields to filteredFields
+      solanaSpecificFields.forEach((field) => {
+        filteredFields.push(field);
+      });
+    }
+
+    return filteredFields;
+  };
 
   const finalData = loading
     ? [1, 2]
@@ -194,7 +192,7 @@ const getFilteredFields = (chain: string, item: any) => {
                       </div>
                     )
                   }
-                  className="!bg-[#161616] !border-none !shadow-none !rounded-[24px] !p-[24px]  h-full"
+                  className="!bg-[#161616] !border-none !shadow-none !rounded-[24px] !p-[24px]"
                   headStyle={{
                     background: "transparent",
                     borderBottom: "none",
@@ -206,7 +204,15 @@ const getFilteredFields = (chain: string, item: any) => {
                   {loading ? (
                     <Skeleton active paragraph={{ rows: 4 }} />
                   ) : (
-                    <div className="bg-[#000000] rounded-[24px] px-5  ">
+                    <div
+                      className={`bg-[#000000] rounded-[24px] px-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+                        isSolana
+                          ? "md:min-h-[660px] md:max-h-[660px]"
+                          : isWorldchain
+                          ? "md:min-h-[180px] md:max-h-[180px]"
+                          : "md:min-h-[290px] md:max-h-[290px]"
+                      }`}
+                    >
                       {getFilteredFields(item.chain, item)?.map(
                         ([label, key]) => (
                           <div
@@ -217,10 +223,13 @@ const getFilteredFields = (chain: string, item: any) => {
                               {label}
                             </span>
                             <span className="ont-roboto font-normal text-[12px] sm:text-[16px] leading-[100%] tracking-[0px] text-right text-[#7654FE]">
-                              {Number((item as any)[key]).toLocaleString(undefined, {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2,
-                              })}
+                              {Number((item as any)[key]).toLocaleString(
+                                undefined,
+                                {
+                                  minimumFractionDigits: 2,
+                                  maximumFractionDigits: 2,
+                                }
+                              )}
                             </span>
                           </div>
                         )
