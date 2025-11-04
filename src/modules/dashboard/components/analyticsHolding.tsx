@@ -892,43 +892,20 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                               key: "serial",
                               width: 60,
                               align: "center" as const,
-                              render: (_: any, __: any, index: number) => index + 1,
+                              render: (_: any, __: any, index: number) =>
+                                index + 1,
                             },
                             {
                               title: "Chain Token",
                               key: "chain",
+                              dataIndex: "chain",
                               align: "center" as const,
                               width: 120,
-                              render: (_: any, token: Token, index: number) => {
-                                const firstIndex = sortedTokens.findIndex(
-                                  (t) => t.chain === token.chain
-                                );
-                                const sameChainTokens = sortedTokens.filter(
-                                  (t) => t.chain === token.chain
-                                );
-                                const isFirst = index === firstIndex;
-
-                                if (isFirst) {
-                                  return {
-                                    children: (
-                                      <div className="flex flex-col items-center justify-center text-white font-medium">
-                                        <span>
-                                          {formatChainName(token.chain)}
-                                        </span>
-                                      </div>
-                                    ),
-                                    props: {
-                                      rowSpan: sameChainTokens.length,
-                                      className: "align-middle text-center",
-                                    },
-                                  };
-                                }
-
-                                return {
-                                  children: null,
-                                  props: { rowSpan: 0 },
-                                };
-                              },
+                              render: (chain: string) => (
+                                <div className="text-white font-medium text-center">
+                                  {formatChainName(chain)}
+                                </div>
+                              ),
                             },
                             {
                               title: "Token Name",
@@ -974,7 +951,11 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                               key: "totalUsd",
                               width: 150,
                               align: "center" as const,
-                              render: (_: any, _token: Token, index: number) => {
+                              render: (
+                                _: any,
+                                _token: Token,
+                                index: number
+                              ) => {
                                 // Only show once (first row)
                                 if (index === 0) {
                                   const totalUsd = sortedTokens.reduce(
@@ -1064,7 +1045,10 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                                                     width: column.width,
                                                     minWidth: column.width,
                                                     textAlign:
-                                                      (column.align as "left" | "center" | "right") || "center",
+                                                      (column.align as
+                                                        | "left"
+                                                        | "center"
+                                                        | "right") || "center",
                                                   }}
                                                 >
                                                   N/A
