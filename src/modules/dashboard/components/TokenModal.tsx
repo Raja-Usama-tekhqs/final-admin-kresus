@@ -38,6 +38,7 @@ const CHAIN_NAME_MAP: Record<string, string> = {
   "base-mainnet": "Base",
   "solana-mainnet": "Solana",
   "worldchain-mainnet": "WLD",
+  "sui-mainnet":"Sui"
 };
 
 const BALANCE_DECIMAL_PLACES = 6;
@@ -83,10 +84,12 @@ const CopyButton: React.FC<{
 
 const ChainSummaryCard: React.FC<{ summary: ChainSummary }> = ({ summary }) => (
   <div
+  
     key={summary.chain}
     className="chain-card flex flex-col gap-2"
     data-chain={summary.chain}
   >
+
     <div className="chain-header">
       <span className="chain-name">
         <span className="">{chainIcon(summary.chain, 12)} </span>
@@ -97,6 +100,7 @@ const ChainSummaryCard: React.FC<{ summary: ChainSummary }> = ({ summary }) => (
     <div className="chain-value">
       ${summary.total.toFixed(USD_DECIMAL_PLACES)}
     </div>
+   
   </div>
 );
 
@@ -115,7 +119,7 @@ const TokenModal: React.FC<TokenModalProps> = ({
   const [spamTokens, setSpamTokens] = useState<SpamTokensResponse | null>(null);
   const [spamLoading, setSpamLoading] = useState(false);
   const { getRequest } = useApiClient();
-
+console.log('here are the tokens.................',tokens)
   // Memoized values
   const totalTokenCount = useMemo(
     () => Object.values(tokens).reduce((sum, tokens) => sum + tokens.length, 0),
@@ -536,7 +540,9 @@ const TokenModal: React.FC<TokenModalProps> = ({
     >
       {/* Chain Summary Cards */}
       <div className="chain-summary mb-6">
+        
         {chainSummaries.map((summary) => (
+          
           <ChainSummaryCard key={summary.chain} summary={summary} />
         ))}
         <div className="chain-card total-card flex flex-col gap-2">

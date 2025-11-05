@@ -39,7 +39,6 @@ interface ActiveTokensProps {
   activeTab: string;
 }
 
-
 const chainOptions = [
   { label: "Solana Mainnet", value: "solana-mainnet" },
   { label: "Base Mainnet", value: "base-mainnet" },
@@ -48,7 +47,7 @@ const chainOptions = [
 ];
 
 const ActiveTokens: React.FC<ActiveTokensProps> = ({ activeTab }) => {
-  const [selectedChain, setSelectedChain] = useState<string>("solana-mainnet");
+  const [selectedChain, setSelectedChain] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
   const [moveLoading, setMoveLoading] = useState<Record<string, boolean>>({});
@@ -69,33 +68,74 @@ const ActiveTokens: React.FC<ActiveTokensProps> = ({ activeTab }) => {
     total: 0,
   });
 
-  const fetchTokens = async () => {
-    if (!selectedChain) return;
+  // const fetchTokens = async () => {
+  //   if (!selectedChain) return;
 
+  //   setLoading(true);
+  //   setError(null);
+  //   try {
+  //     const vaultURL = import.meta.env.VITE_REACT_APPLICATION_VAULT_URL;
+  //     const response = await getRequest<Token[]>(
+  //       `${vaultURL}spam-tokens/unique-list`,
+  //       { chain: selectedChain }
+  //     );
+  //     setTokens(response || []);
+  //     setPagination((prev) => ({ ...prev, total: response?.length || 0 }));
+  //   } catch (err: any) {
+  //     let msg: string | ApiError = "Failed to fetch tokens";
+  //     if (err?.response?.data) {
+  //       msg = err.response.data;
+  //     } else if (err?.message) {
+  //       msg = err.message;
+  //     } else if (typeof err === "string") {
+  //       msg = err;
+  //     }
+  //     setError(msg);
+  //     setTokens([]);
+  //     if (typeof msg === "string") {
+  //       message.error(msg);
+  //     }
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  const fetchTokens = async () => {
     setLoading(true);
     setError(null);
+
     try {
       const vaultURL = import.meta.env.VITE_REACT_APPLICATION_VAULT_URL;
-      const response = await getRequest<Token[]>(
-        `${vaultURL}spam-tokens/unique-list`,
-        { chain: selectedChain }
-      );
+
+      let response;
+
+      if (!selectedChain) {
+        // ⬇️ Fetch all chains when none is selected
+        response = await getRequest<Token[]>(
+          `${vaultURL}spam-tokens/unique-list`,
+          {}
+        );
+      } else {
+        // ⬇️ Fetch filtered by selected chain
+        response = await getRequest<Token[]>(
+          `${vaultURL}spam-tokens/unique-list`,
+          {
+            chain: selectedChain,
+          }
+        );
+      }
+
       setTokens(response || []);
       setPagination((prev) => ({ ...prev, total: response?.length || 0 }));
     } catch (err: any) {
       let msg: string | ApiError = "Failed to fetch tokens";
-      if (err?.response?.data) {
-        msg = err.response.data;
-      } else if (err?.message) {
-        msg = err.message;
-      } else if (typeof err === "string") {
-        msg = err;
-      }
+      if (err?.response?.data) msg = err.response.data;
+      else if (err?.message) msg = err.message;
+      else if (typeof err === "string") msg = err;
+
       setError(msg);
       setTokens([]);
-      if (typeof msg === "string") {
-        message.error(msg);
-      }
+      if (typeof msg === "string") message.error(msg);
     } finally {
       setLoading(false);
     }

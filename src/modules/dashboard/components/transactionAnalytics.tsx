@@ -152,72 +152,90 @@ const TransactionAnalytics: React.FC<TransactionAnalyticsProps> = ({
       ];
 
   return (
-<div className="space-y-4 sm:space-y-6 mb-6 sm:mb-8 mt-2 sm:mt-7">
+    <div className="space-y-4 sm:space-y-6 mb-6 sm:mb-8 mt-2 sm:mt-7">
       <div className="overflow-x-auto px-1 sm:px-0">
-        
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-auto">
-          {(finalData as TransactionItem[])?.map((item: TransactionItem, idx: number) => {
-            const isSolana = item.chain === "solana-mainnet";
-            const isWorldchain = item.chain === "worldchain-mainnet";
+          {(finalData as TransactionItem[])?.map(
+            (item: TransactionItem, idx: number) => {
+              let heightClass = "";
 
-            return (
-              <div
-                key={loading ? idx : item.chain}
-                className={`${isSolana ? "lg:row-span-2" : ""} ${
-                  isWorldchain ? "lg:col-span-2" : ""
-                }`}
-              >
-                <Card
-                  title={
-                    loading ? (
-                      <Skeleton.Input active size="small" />
+              if (idx === 0) {
+                heightClass = "md:min-h-[660px] md:max-h-[660px]"; // 1st card
+              } else if (idx === 3) {
+                heightClass = "md:min-h-[180px] md:max-h-[180px]"; // 4th card
+              } else {
+                heightClass = "md:min-h-[290px] md:max-h-[290px]"; // 2nd & 3rd cards
+              }
+              return (
+                <div
+                  key={loading ? idx : item.chain}
+                  className={`${idx === 0 ? "lg:row-span-2" : ""} ${
+                    idx === 3 ? "lg:col-span-2" : ""
+                  }`}
+                >
+                  <Card
+                    title={
+                      loading ? (
+                        <Skeleton.Input active size="small" />
+                      ) : (
+                        <div
+                          className={`flex ${
+                            idx === 3 ? "flex-row items-center" : "flex-col"
+                          } gap-2 ps-[2px]`}
+                        >
+                          {renderChainIcon(item.chain)}
+                          <span className="font-roboto font-medium text-[20px] sm:text-[32px] leading-[100%] tracking-[0] capitalize text-[#FFFFFF]">
+                            {renderChainTitle(item.chain)}
+                          </span>
+                        </div>
+                      )
+                    }
+                    className="!bg-[#161616] !border-none !shadow-none !rounded-[24px] !p-[24px] h-full"
+                    headStyle={{
+                      background: "transparent",
+                      borderBottom: "none",
+                    }}
+                  >
+                    {loading ? (
+                      <Skeleton active paragraph={{ rows: 4 }} />
                     ) : (
                       <div
-                        className={`flex ${
-                          isWorldchain ? "flex-row items-center" : "flex-col"
-                        } gap-2 ps-[2px]`}
+                        className={`bg-[#000000] rounded-[24px] px-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+                          idx === 0
+                            ? "md:min-h-[660px] md:max-h-[660px]"
+                            : idx === 3
+                            ? "md:min-h-[180px] md:max-h-[180px]"
+                            : "md:min-h-[290px] md:max-h-[290px]"
+                        }`}
                       >
-                        {renderChainIcon(item.chain)}
-                        <span className="font-roboto font-medium text-[20px] sm:text-[32px] leading-[100%] tracking-[0] capitalize text-[#FFFFFF]">
-                          {renderChainTitle(item.chain)}
-                        </span>
+                        {getFilteredFields(item.chain, item)?.map(
+                          ([label, key]) => (
+                            <div
+                              key={label}
+                              className="flex justify-between gap-[18px] items-center card-border-bottom  py-5"
+                            >
+                              <span className="font-roboto font-normal text-[12px] sm:text-[16px] leading-[100%] tracking-[0px] text-[#C7C7CC]">
+                                {label}
+                              </span>
+                              <span className="font-roboto font-normal text-[12px] sm:text-[16px] leading-[100%] tracking-[0px] text-right text-[#7654FE]">
+                                {Number((item as any)[key]).toLocaleString(
+                                  undefined,
+                                  {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2,
+                                  }
+                                )}
+                              </span>
+                            </div>
+                          )
+                        )}
                       </div>
-                    )
-                  }
-                  className="!bg-[#161616] !border-none !shadow-none !rounded-[24px] !p-[24px] h-full"
-                  headStyle={{
-                    background: "transparent",
-                    borderBottom: "none",
-                  }}
-                >
-                  {loading ? (
-                    <Skeleton active paragraph={{ rows: 4 }} />
-                  ) : (
-                    <div className="bg-[#000000] rounded-[24px] px-5  ">
-                      {getFilteredFields(item.chain, item)?.map(
-                        ([label, key]) => (
-                          <div
-                            key={label}
-                            className="flex justify-between gap-[18px] items-center card-border-bottom  py-5"
-                          >
-                            <span className="font-roboto font-normal text-[12px] sm:text-[16px] leading-[100%] tracking-[0px] text-[#C7C7CC]">
-                              {label}
-                            </span>
-                            <span className="font-roboto font-normal text-[12px] sm:text-[16px] leading-[100%] tracking-[0px] text-right text-[#7654FE]">
-                              {Number((item as any)[key]).toLocaleString(undefined, {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2,
-                              })}
-                            </span>
-                          </div>
-                        )
-                      )}
-                    </div>
-                  )}
-                </Card>
-              </div>
-            );
-          })}
+                    )}
+                  </Card>
+                </div>
+              );
+            }
+          )}
         </div>
       </div>
     </div>

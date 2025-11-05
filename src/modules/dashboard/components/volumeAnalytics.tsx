@@ -164,15 +164,23 @@ const VolumeAnalytics: React.FC<VolumeAnalyticsProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-auto">
           {(finalData as VolumeItem[])?.map((item: VolumeItem, idx: number) => {
             // Determine sizing based on chain name
-            const isSolana = item.chain === "solana-mainnet";
-            const isWorldchain = item.chain === "worldchain-mainnet";
+            // const isSolana = item.chain === "solana-mainnet";
+            // const isWorldchain = item.chain === "worldchain-mainnet";
+            let heightClass = "";
 
+            if (idx === 0) {
+              heightClass = "md:min-h-[660px] md:max-h-[660px]"; // 1st card
+            } else if (idx === 3) {
+              heightClass = "md:min-h-[180px] md:max-h-[180px]"; // 4th card
+            } else {
+              heightClass = "md:min-h-[290px] md:max-h-[290px]"; // 2nd & 3rd cards
+            }
             return (
               <div
                 key={loading ? idx : item.chain}
                 className={`
-          ${isSolana ? "lg:row-span-2" : ""}
-          ${isWorldchain ? "lg:col-span-2" : ""}
+          ${idx === 0 ? "lg:row-span-2" : ""}
+          ${idx === 3 ? "lg:col-span-2" : ""}
         `}
               >
                 <Card
@@ -182,7 +190,7 @@ const VolumeAnalytics: React.FC<VolumeAnalyticsProps> = ({
                     ) : (
                       <div
                         className={`flex  ${
-                          isWorldchain ? "flex-row items-center" : "flex-col"
+                          idx === 3 ? "flex-row items-center" : "flex-col"
                         }  gap-2 ps-[2px]`}
                       >
                         {renderChainIcon(item?.chain)}
@@ -205,13 +213,7 @@ const VolumeAnalytics: React.FC<VolumeAnalyticsProps> = ({
                     <Skeleton active paragraph={{ rows: 4 }} />
                   ) : (
                     <div
-                      className={`bg-[#000000] rounded-[24px] px-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
-                        isSolana
-                          ? "md:min-h-[660px] md:max-h-[660px]"
-                          : isWorldchain
-                          ? "md:min-h-[180px] md:max-h-[180px]"
-                          : "md:min-h-[290px] md:max-h-[290px]"
-                      }`}
+                      className={`bg-[#000000] rounded-[24px] px-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${heightClass}`}
                     >
                       {getFilteredFields(item.chain, item)?.map(
                         ([label, key]) => (

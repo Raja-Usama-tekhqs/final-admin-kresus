@@ -67,6 +67,8 @@ const SpamTokens: React.FC<SpamTokensProps> = ({ activeTab }) => {
         {}
       );
       setTokens(response || []);
+      console.log('Here are tokens...............',response);
+      
       setPagination((prev) => ({ ...prev, total: response?.length || 0 }));
     } catch (err: any) {
       let msg: string | ApiError = "Failed to fetch spam tokens";
