@@ -330,6 +330,7 @@ const SpamMechanism: React.FC<SpamMechanismProps> = ({ activeTab }) => {
       title: "Action",
       key: "action",
       width: 150,
+      align: "center",
       render: (_, record) => {
         const key = `${record.token_address}-${record.chain}`;
         const isDeleteLoading = deleteLoading[key] || false;
@@ -337,7 +338,7 @@ const SpamMechanism: React.FC<SpamMechanismProps> = ({ activeTab }) => {
         const isAnyLoading = isDeleteLoading || isMoveLoading;
 
         return (
-          <div className="flex flex-row gap-2">
+          <div className="flex flex-row gap-2 justify-center">
             <Button
               type="text"
               icon={<img src={kresusAssets.actionMoveIcon} alt="Move" />}

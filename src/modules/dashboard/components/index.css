@@ -513,7 +513,12 @@ background-color:black;
 
 
 
-
+.active-token-table .ant-table-container {
+  width: 100% !important;
+}
+.active-token-table .ant-table {
+  table-layout: auto !important;
+}
 
 .chain-card.total-card {
 background: 

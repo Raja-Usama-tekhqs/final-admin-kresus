@@ -160,18 +160,22 @@ const TransactionAnalytics: React.FC<TransactionAnalyticsProps> = ({
               let heightClass = "";
 
               if (idx === 0) {
-                heightClass = "md:min-h-[660px] md:max-h-[660px]"; // 1st card
+                heightClass = "lg:min-h-[660px] lg:max-h-[660px]"; // 1st card
               } else if (idx === 3) {
-                heightClass = "md:min-h-[180px] md:max-h-[180px]"; // 4th card
+                heightClass = "lg:min-h-[180px] lg:max-h-[180px]"; // 4th card
+              } else if (idx === 1 || idx === 2) {
+                heightClass = "lg:min-h-[290px] lg:max-h-[290px]"; // 2nd & 3rd cards
               } else {
-                heightClass = "md:min-h-[290px] md:max-h-[290px]"; // 2nd & 3rd cards
+                heightClass = "lg:min-h-[180px] lg:max-h-[180px]";
               }
               return (
                 <div
                   key={loading ? idx : item.chain}
-                  className={`${idx === 0 ? "lg:row-span-2" : ""} ${
-                    idx === 3 ? "lg:col-span-2" : ""
-                  }`}
+                  className={`
+          ${idx === 0 ? "lg:row-span-2" : ""}
+          ${idx === 3 ? "lg:col-span-2" : ""}
+          ${idx === 4 ? "lg:col-span-3" : ""}
+        `}
                 >
                   <Card
                     title={
@@ -180,7 +184,9 @@ const TransactionAnalytics: React.FC<TransactionAnalyticsProps> = ({
                       ) : (
                         <div
                           className={`flex ${
-                            idx === 3 ? "flex-row items-center" : "flex-col"
+                            idx === 3 || idx === 4
+                              ? "flex-row items-center"
+                              : "flex-col"
                           } gap-2 ps-[2px]`}
                         >
                           {renderChainIcon(item.chain)}
@@ -200,13 +206,7 @@ const TransactionAnalytics: React.FC<TransactionAnalyticsProps> = ({
                       <Skeleton active paragraph={{ rows: 4 }} />
                     ) : (
                       <div
-                        className={`bg-[#000000] rounded-[24px] px-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
-                          idx === 0
-                            ? "md:min-h-[660px] md:max-h-[660px]"
-                            : idx === 3
-                            ? "md:min-h-[180px] md:max-h-[180px]"
-                            : "md:min-h-[290px] md:max-h-[290px]"
-                        }`}
+                        className={`bg-[#000000] rounded-[24px] px-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${heightClass}`}
                       >
                         {getFilteredFields(item.chain, item)?.map(
                           ([label, key]) => (

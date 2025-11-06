@@ -67,8 +67,8 @@ const SpamTokens: React.FC<SpamTokensProps> = ({ activeTab }) => {
         {}
       );
       setTokens(response || []);
-      console.log('Here are tokens...............',response);
-      
+      console.log("Here are tokens...............", response);
+
       setPagination((prev) => ({ ...prev, total: response?.length || 0 }));
     } catch (err: any) {
       let msg: string | ApiError = "Failed to fetch spam tokens";
@@ -322,6 +322,7 @@ const SpamTokens: React.FC<SpamTokensProps> = ({ activeTab }) => {
       title: "Action",
       key: "action",
       width: 150,
+      align: "center",
       render: (_, record) => {
         const key = `${record.token_address}-${record.chain}`;
         const isDeleteLoading = deleteLoading[key] || false;
@@ -329,7 +330,7 @@ const SpamTokens: React.FC<SpamTokensProps> = ({ activeTab }) => {
         const isAnyLoading = isDeleteLoading || isMoveLoading;
 
         return (
-          <div className="flex flex-row gap-2">
+          <div className="flex flex-row justify-center gap-2">
             <Button
               type="text"
               icon={<img src={kresusAssets.actionIcon} alt="Remove" />}
@@ -340,7 +341,7 @@ const SpamTokens: React.FC<SpamTokensProps> = ({ activeTab }) => {
               onClick={() => showDeleteConfirm(record)}
             />
 
-            <Button
+            {/* <Button
               type="text"
               icon={<img src={kresusAssets.actionMoveIcon} alt="Move" />}
               size="small"
@@ -348,7 +349,7 @@ const SpamTokens: React.FC<SpamTokensProps> = ({ activeTab }) => {
               loading={isMoveLoading}
               disabled={isAnyLoading}
               onClick={() => showMoveConfirm(record)}
-            />
+            />   */}
           </div>
         );
       },

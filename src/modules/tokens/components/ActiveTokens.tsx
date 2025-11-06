@@ -332,12 +332,13 @@ const ActiveTokens: React.FC<ActiveTokensProps> = ({ activeTab }) => {
       title: "Action",
       key: "action",
       width: 150,
+      align:'left',
       render: (_, record) => {
         const key = `${record.token_address}-${record.chain}`;
         const isMoveLoading = moveLoading[key] || false;
 
         return (
-          <div className="flex flex-row gap-2">
+          <div className="flex flex-row gap-2 justify-start">
             <Button
               type="text"
               icon={<img src={kresusAssets.actionMoveIcon} alt="Move" />}

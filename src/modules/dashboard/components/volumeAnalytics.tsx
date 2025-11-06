@@ -169,11 +169,13 @@ const VolumeAnalytics: React.FC<VolumeAnalyticsProps> = ({
             let heightClass = "";
 
             if (idx === 0) {
-              heightClass = "md:min-h-[660px] md:max-h-[660px]"; // 1st card
+              heightClass = "lg:min-h-[660px] lg:max-h-[660px]"; // 1st card
             } else if (idx === 3) {
-              heightClass = "md:min-h-[180px] md:max-h-[180px]"; // 4th card
+              heightClass = "lg:min-h-[180px] lg:max-h-[180px]"; // 4th card
+            } else if (idx === 1 || idx === 2) {
+              heightClass = "lg:min-h-[290px] lg:max-h-[290px]"; // 2nd & 3rd cards
             } else {
-              heightClass = "md:min-h-[290px] md:max-h-[290px]"; // 2nd & 3rd cards
+              heightClass = "lg:min-h-[180px] lg:max-h-[180px]";
             }
             return (
               <div
@@ -181,6 +183,7 @@ const VolumeAnalytics: React.FC<VolumeAnalyticsProps> = ({
                 className={`
           ${idx === 0 ? "lg:row-span-2" : ""}
           ${idx === 3 ? "lg:col-span-2" : ""}
+          ${idx === 4 ? "lg:col-span-3" : ""}
         `}
               >
                 <Card
@@ -190,7 +193,9 @@ const VolumeAnalytics: React.FC<VolumeAnalyticsProps> = ({
                     ) : (
                       <div
                         className={`flex  ${
-                          idx === 3 ? "flex-row items-center" : "flex-col"
+                          idx === 4 || idx === 3
+                            ? "flex-row items-center"
+                            : "flex-col"
                         }  gap-2 ps-[2px]`}
                       >
                         {renderChainIcon(item?.chain)}

@@ -493,7 +493,7 @@ const MonthlyActive = () => {
               </div>
 
               {/* Select Address */}
-              {/* <div className="flex flex-col gap-1 custom-select-wrapper">
+              <div className="flex flex-col gap-1 custom-select-wrapper">
                 <Select
                   value={form.address}
                   onChange={(val) =>
@@ -518,8 +518,8 @@ const MonthlyActive = () => {
                     </Option>
                   ))}
                 </Select>
-              </div> */}
-              <div className="flex flex-col gap-1 custom-select-wrapper">
+              </div>
+              {/* <div className="flex flex-col gap-1 custom-select-wrapper">
                 <input
                   type="text"
                   value={form.address || ""}
@@ -529,7 +529,7 @@ const MonthlyActive = () => {
                   placeholder="Enter Address"
                   className=" bg-[#1C1C1E] text-[#C7C7CC] border-none rounded-lg h-[44px] sm:h-[48px] px-3 hover:bg-[#2C2C2E] transition-all text-sm sm:text-base outline-none placeholder-[#C7C7CC]"
                 />
-              </div>
+              </div> */}
 
               {/* Start Date */}
               <div className="flex flex-col gap-1">

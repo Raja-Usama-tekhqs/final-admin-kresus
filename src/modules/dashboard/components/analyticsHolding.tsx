@@ -1081,6 +1081,7 @@ const AnalyticsHolding: React.FC<AnalyticsHoldingProps> = ({ activeTab }) => {
                         },
                         expandIcon: () => null,
                         rowExpandable: () => true,
+                        // showExpandColumn: false,
                       }}
                       summary={() =>
                         data?.users && data.users.length > 0 ? (
